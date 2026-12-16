@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+root=$(cd "$(dirname "$0")/../../.." && pwd)
+cd "$root/proofs"
+lake build CordisHost cordis-host-check
+exe="$root/proofs/.lake/build/bin/cordis-host-check"
+cd "$root"
+exec clojure -Srepro \
+  -Sdeps "{:paths [\"proofs/bindings/host\"] :deps {cordis/application {:local/root \"impl/application\"}}}" \
+  -M -m cordis.host-conformance "$exe"

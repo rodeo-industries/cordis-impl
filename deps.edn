@@ -1,0 +1,7 @@
+{:paths []
+ :deps {org.clojure/clojure {:mvn/version "1.12.4"}
+        cordis/core {:local/root "impl/core"}}
+ :aliases {:tools {:extra-paths ["tools"]}
+           :test {:extra-paths ["impl/core/test"] :main-opts ["-m" "cordis.core-test"]}
+           :host-test {:extra-deps {cordis/application {:local/root "impl/application"}}
+                       :extra-paths ["impl/application/test"] :main-opts ["-m" "cordis-test"]}}}

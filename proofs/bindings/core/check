@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+caller=$PWD
+cd "$(dirname "$0")/../../.."
+exec clojure -Srepro -M:tools -m cordis.build.verify "$caller" "$@"

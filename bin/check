@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+root=$(CDPATH= cd "$(dirname "$0")/.." && pwd -P)
+cd "$root"
+
+for arg in "$@"; do
+    case "$arg" in
+        -h|--help)
+            printf '%s\n' \
+                'Usage: bin/check' \
+                'Runs the Cordis core verification gate (with mutations), full Lean formalization' \
+                'build, host Lean proofs and conformance bridge, and application host test suite.'
+            exit 0
+            ;;
+        *)
+            printf 'Unknown option: %s\n' "$arg" >&2
+            exit 2
+            ;;
+    esac
+done
+
+echo "==> [1/4] Core kernel verification & mutations"
+"$root/proofs/bindings/core/check" --mutations
+
+echo "==> [2/4] Full Lean formalization build"
+(cd "$root/proofs" && lake build Cordis CordisRuntime.JournalExample CordisHost)
+
+echo "==> [3/4] Application host Lean proofs & differential conformance"
+"$root/proofs/bindings/host/check"
+
+echo "==> [4/4] Application host test suite"
+clojure -Srepro -M:host-test

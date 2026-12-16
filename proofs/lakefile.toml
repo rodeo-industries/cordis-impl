@@ -1,0 +1,29 @@
+name = "cordis_lean"
+version = "0.2.0"
+defaultTargets = ["Cordis"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Cordis"
+roots = ["Cordis"]
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "CordisRuntime"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "CordisHost"
+roots = ["CordisHost"]
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "CordisHostCheck"
+roots = ["CordisHostCheck"]
+
+[[lean_exe]]
+name = "cordis-host-check"
+root = "CordisHostCheck.Main"

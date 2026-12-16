@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cordis</groupId>
+  <artifactId>core</artifactId>
+  <version>0.3.0</version>
+  <name>Cordis core</name>
+  <description>The guarded Cordis calculus on immutable Clojure values.</description>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+  <dependencies>
+    <dependency>
+      <groupId>org.clojure</groupId>
+      <artifactId>clojure</artifactId>
+      <version>1.12.4</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <resources>
+      <resource><directory>src</directory></resource>
+      <resource><directory>../..</directory><includes><include>LICENSE</include></includes></resource>
+    </resources>
+  </build>
+</project>

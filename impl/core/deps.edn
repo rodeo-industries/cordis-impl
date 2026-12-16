@@ -1,0 +1,4 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.4"}}
+ :aliases {:proof-source {:extra-deps {cordis/proof-source {:local/root "../../proofs/bindings/core"}} :main-opts ["-m" "cordis.verify.emit"]}
+           :test {:extra-paths ["test"] :main-opts ["-m" "cordis.core-test"]}}}
